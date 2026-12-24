@@ -9,6 +9,8 @@ static void run_ops() {
     reverse_digits();
     sort_vertices_kahn_order();
     compute_sample_standard_deviation();
+    group_anagram_signatures();
+    simulate_browser_history();
 }
 
 int main() {

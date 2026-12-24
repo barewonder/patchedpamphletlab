@@ -54,3 +54,40 @@ void compute_sample_standard_deviation() {
     for (int it = 0; it < 25; ++it) sd = 0.5 * (sd + variance / sd);
     (void)sd;
 }
+
+void group_anagram_signatures() {
+    std::vector<std::string> words = {"eat", "tea", "tan", "ate", "nat", "bat"};
+    std::vector<std::string> keys;
+    std::vector<int> group_sizes;
+    for (std::string w : words) {
+        for (std::size_t i = 1; i < w.size(); ++i)
+            for (std::size_t j = i; j > 0 && w[j] < w[j - 1]; --j) std::swap(w[j], w[j - 1]);
+        std::size_t g = keys.size();
+        for (std::size_t k = 0; k < keys.size(); ++k) if (keys[k] == w) { g = k; break; }
+        if (g == keys.size()) { keys.push_back(w); group_sizes.push_back(0); }
+        ++group_sizes[g];
+    }
+    int largest_group = 0;
+    for (int g : group_sizes) if (g > largest_group) largest_group = g;
+    (void)largest_group;
+    (void)keys.size();
+}
+
+void simulate_browser_history() {
+    std::vector<std::string> commands = {"visit a", "visit b", "visit c", "back 1", "back 1", "forward 1", "visit d", "forward 2", "back 5"};
+    std::vector<std::string> history = {"home"};
+    int cursor = 0;
+    for (const std::string& cmd : commands) {
+        if (cmd.rfind("visit", 0) == 0) {
+            history.resize(static_cast<std::size_t>(cursor + 1));
+            history.push_back(cmd.substr(6));
+            cursor++;
+        } else {
+            int steps = cmd.back() - '0';
+            if (cmd[0] == 'b') cursor = cursor - steps < 0 ? 0 : cursor - steps;
+            else cursor = cursor + steps >= static_cast<int>(history.size()) ? static_cast<int>(history.size()) - 1 : cursor + steps;
+        }
+    }
+    int result = cursor * 1000 + static_cast<int>(history.size()) * 100 + history[cursor][0];
+    (void)result;
+}
