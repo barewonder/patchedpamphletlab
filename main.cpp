@@ -8,8 +8,6 @@ static void run_ops() {
     find_smallest_prime_factor();
     reverse_digits();
     sort_vertices_kahn_order();
-    compute_sample_standard_deviation();
-    group_anagram_signatures();
     simulate_browser_history();
 }
 
