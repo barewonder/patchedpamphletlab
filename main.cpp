@@ -6,8 +6,6 @@ extern "C" void golden_quartz();
 
 static void run_ops() {
     find_smallest_prime_factor();
-    reverse_digits();
-    sort_vertices_kahn_order();
     simulate_browser_history();
 }
 
